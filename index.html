@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Protocolos — meu dia</title>
+  <meta name="description" content="Checklist diário dos protocolos de saúde, foco e sono.">
+  <meta name="theme-color" content="#FFD84D">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Protocolos">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@500;700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <nav class="dia-nav" aria-label="Escolher dia">
+        <button class="seta" id="anterior" aria-label="Dia anterior">‹</button>
+        <div class="dia-texto">
+          <h1 id="titulo-dia">Hoje</h1>
+          <p id="data-extensa"></p>
+        </div>
+        <button class="seta" id="proximo" aria-label="Próximo dia">›</button>
+      </nav>
+
+      <figure class="sol-wrap">
+        <svg id="sol" viewBox="0 0 240 240" role="img" aria-labelledby="sol-legenda"></svg>
+        <figcaption id="sol-legenda"></figcaption>
+      </figure>
+      <button class="voltar-hoje" id="voltar-hoje" hidden>Voltar para hoje</button>
+    </header>
+
+    <div id="periodos"></div>
+
+    <section class="historico" aria-labelledby="hist-titulo">
+      <div class="hist-cab">
+        <h2 id="hist-titulo">Últimas 5 semanas</h2>
+        <p class="sequencia" id="sequencia"></p>
+      </div>
+      <p class="hist-ajuda">Cada bolinha é um dia. Quanto mais cheia, mais protocolos feitos. Dia de sol é o dia com 75% ou mais.</p>
+      <div class="semana-letras" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+      <div class="grade" id="grade"></div>
+    </section>
+
+    <footer class="rodape">
+      <button class="botao" id="instalar" hidden>Instalar no celular</button>
+      <p class="dica-ios" id="dica-ios" hidden>No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
+      <div class="backup">
+        <button class="botao leve" id="exportar">Salvar backup</button>
+        <label class="botao leve" for="importar">Restaurar backup</label>
+        <input type="file" id="importar" accept="application/json" hidden>
+      </div>
+      <p class="nota">Seus registros ficam guardados só neste aparelho. Use o backup para levar para outro.</p>
+    </footer>
+  </main>
+  <div class="confete" id="confete" aria-hidden="true"></div>
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
